@@ -1,0 +1,23 @@
+export default async function handler(req, res) {
+  const pair = "0x4200000000000000000000000000000000000006"; // Contoh WETH BASE
+  const url = `https://api.dexscreener.com/latest/dex/pairs/base/${pair}`;
+  
+  const r = await fetch(url);
+  const j = await r.json();
+  const t = j.pairs[0];
+
+  const harga = parseFloat(t.priceUsd).toFixed(4);
+
+  res.setHeader("Content-Type", "text/html");
+  res.send(`
+    <html>
+      <head>
+        <meta property="og:title" content="Harga Token" />
+        <meta property="og:description" content="Harga saat ini: $${harga}" />
+        <meta name="fc:frame" content="vNext" />
+        <meta name="fc:frame:button:1" content="Refresh" />
+        <meta name="fc:frame:button:1:action" content="post" />
+      </head>
+    </html>
+  `);
+}
